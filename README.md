@@ -121,6 +121,10 @@ per-call token budget.
   always asks first.
 - The network file, instructions included, is public by design.
 - The visitor's model provider must allow browser (CORS) requests.
+- For this demo both Dalbit Express and Bandal Market are hosted on the same GitHub
+  origin (`piaryyoon-ux.github.io`, two subpaths). The runtime asks for consent only when
+  the peer's origin differs, so a call between them shows no consent card here; on two
+  separate domains it does. The call itself, the bridge and the shared reads are the same.
 
 ## License
 
