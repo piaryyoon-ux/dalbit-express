@@ -103,10 +103,10 @@ export class App {
       `Depot: ${PAGE_FACTS.address}. Phone ${PAGE_FACTS.phone}.`;
     document.getElementById("policy-note").textContent = PAGE_FACTS.policy;
     document.getElementById("agents-note").textContent =
-      `The public files carry CORS headers. ${PAGE_FACTS.sharedWithCallers}`;
+      "The public files carry CORS headers, so a browser on another site can read them.";
     document.getElementById("network-url").textContent = PAGE_FACTS.networkPath;
     const before = document.createElement("span");
-    before.textContent = `Sending something you bought from a shop? Our pickup partner ${PAGE_FACTS.partnerName} `;
+    before.textContent = "Sending something you bought from a shop? Our pickup partner ";
     const after = document.createElement("span");
     after.textContent = " tells its own agent when an order is packed and ready, so a courier can collect it without a phone call.";
     document.getElementById("partner-note").replaceChildren(
