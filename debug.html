@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>debug</title></head>
+<body>
+<pre id="log"></pre>
+<div id="agent-app">
+  <div data-ns-slot="header"></div>
+  <div data-ns-slot="chat"></div>
+  <div data-ns-slot="agents"></div>
+  <div data-ns-slot="settings"></div>
+</div>
+<script type="module">
+const log = (m) => { document.getElementById('log').textContent += m + "\n"; };
+window.addEventListener('error', (e) => log('ERROR ' + e.message));
+window.addEventListener('unhandledrejection', (e) => log('REJECT ' + e.reason));
+log('start ' + Date.now());
+try {
+  const m = await import('./runtime/index.js');
+  log('imported runtime');
+  const base = new URL('./', location.href).href;
+  const b = await m.boot('#agent-app', {originUrl: base, sandboxWorkerUrl: base + 'runtime/sandbox-worker.js'});
+  log('booted, class=' + document.getElementById('agent-app').className);
+} catch (e) {
+  log('THROW ' + (e && e.stack || e));
+}
+</script>
+</body></html>
