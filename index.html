@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Dalbit Express — same-day parcel delivery in Hanbit City, priced and booked in the browser, and callable by any agentic website.">
     <title>Dalbit Express · Same-day delivery, booked by people or agents</title>
+    <script>
+      window.__errs = [];
+      const note = (m) => { window.__errs.push(m); try { localStorage.setItem("dbg_errs", JSON.stringify(window.__errs)); } catch (e) {} };
+      window.addEventListener("error", (e) => note("ERROR " + e.message + " @ " + e.filename + ":" + e.lineno));
+      window.addEventListener("unhandledrejection", (e) => note("REJECT " + (e.reason && (e.reason.stack || e.reason.message || e.reason))));
+    </script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="script.js"></script>
