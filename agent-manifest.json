@@ -1,0 +1,84 @@
+{
+  "brand": "Dalbit Express Assistant",
+  "networks": [
+    {
+      "name": "dalbit_dispatch",
+      "front_man": "dalbit_dispatcher",
+      "hocon": "./dalbit_dispatch.network.json",
+      "description": "Price a parcel, book a same-day pickup in Hanbit City, track a demo parcel and check what can be sent.",
+      "tags": [
+        "agentified-website",
+        "logistics",
+        "same-day-delivery"
+      ],
+      "sample_queries": [
+        "How much to send a 3 kg box from Central to Airport this evening?",
+        "Can I send a sealed birthday cake to Riverside tomorrow morning?",
+        "Book a pickup for a 1 kg envelope from Central to Central, ASAP. My name is Mina Park, phone 010-1234-5678, collect at 12 Dalbit-ro and deliver to 8 Hanbit Tower.",
+        "Where is my parcel DX-4821?",
+        "What are your Saturday hours and your phone number?",
+        "Can I pay the courier by card, and can I change the time after booking?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://piaryyoon-ux.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Bandal Market's agent network, after the visitor agrees on a consent card, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "dalbit_dispatch",
+    "front_man": "dalbit_dispatcher",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1e2a63"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "dalbit_dispatch",
+        "front_man": "dalbit_dispatcher",
+        "aliases": [
+          "dalbit_dispatch",
+          "dalbit_dispatcher"
+        ],
+        "url": "dalbit_dispatch"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_delivery_state",
+      "quote_delivery",
+      "book_pickup",
+      "track_parcel"
+    ]
+  }
+}

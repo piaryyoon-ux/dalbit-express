@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "dalbit_dispatch",
+  "front_man": "dalbit_dispatcher",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

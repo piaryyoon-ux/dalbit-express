@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Dalbit Express — same-day parcel delivery in Hanbit City, priced and booked in the browser, and callable by any agentic website.">
+    <title>Dalbit Express · Same-day delivery, booked by people or agents</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#top">Dalbit <span>Express</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#send">Send a parcel</a>
+        <a href="#track">Track</a>
+        <a href="#how">Prices and rules</a>
+        <a href="#agents">For agent sites</a>
+        <a href="#assistant">Ask Dalbit</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Hanbit City · same-day courier</p>
+        <h1 id="welcome">One parcel at a time,<br>priced before you commit.</h1>
+        <p>Tell us where it starts and where it ends. You get a price, a time window and a
+          tracking code in a few seconds — on this page, or through the assistant.</p>
+        <p id="demo-note" class="demo-note">Developer demo — quotes are calculated by this page's own code, and bookings, tracking and delivery are simulated. No payment is taken and no courier is dispatched.</p>
+      </section>
+
+      <section id="send" class="send" aria-labelledby="send-heading">
+        <h2 id="send-heading">Send a parcel</h2>
+        <p id="service-note">We collect and deliver inside Hanbit City: Central, Riverside, Hillcrest and Airport.</p>
+        <div class="send-layout">
+          <div class="card">
+            <h3>1. Get a quote</h3>
+            <form id="quote-form">
+              <label for="pickup-zone">Pickup area</label>
+              <select id="pickup-zone" name="pickupZone"></select>
+              <label for="dropoff-zone">Delivery area</label>
+              <select id="dropoff-zone" name="dropoffZone"></select>
+              <label for="parcel-size">Parcel size</label>
+              <select id="parcel-size" name="size"></select>
+              <p id="size-note" class="field-note"></p>
+              <label for="weight-kg">Weight in kg</label>
+              <input id="weight-kg" name="weightKg" type="number" min="0.1" max="25" step="0.1" value="1">
+              <label for="time-window">Time window</label>
+              <select id="time-window" name="window"></select>
+              <p id="window-note" class="field-note"></p>
+              <button id="quote-button" type="submit">Get price</button>
+            </form>
+            <p id="quote-status" class="field-note" role="status"></p>
+            <div id="quote-panel" class="quote-panel" hidden>
+              <h4>Your quote</h4>
+              <dl id="quote-lines"></dl>
+              <p class="total">Total <strong id="quote-total"></strong></p>
+              <p id="quote-meta" class="field-note"></p>
+            </div>
+          </div>
+          <div class="card" id="booking-card">
+            <h3>2. Book the pickup</h3>
+            <p id="booking-hint">Get a price first, then tell us who we collect from and deliver to.</p>
+            <form id="booking-form" hidden>
+              <label for="customer-name">Your name</label>
+              <input id="customer-name" name="customerName" autocomplete="name" maxlength="80">
+              <label for="customer-phone">Contact phone</label>
+              <input id="customer-phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000">
+              <label for="pickup-address">Pickup address</label>
+              <input id="pickup-address" name="pickupAddress" autocomplete="street-address" maxlength="200" placeholder="Building, street, unit">
+              <label for="dropoff-address">Delivery address</label>
+              <input id="dropoff-address" name="dropoffAddress" autocomplete="street-address" maxlength="200">
+              <label for="parcel-notes">Notes for the courier (optional)</label>
+              <textarea id="parcel-notes" name="notes" rows="2" maxlength="200"></textarea>
+              <button id="book-button" type="submit" disabled>Book this pickup</button>
+            </form>
+            <p id="booking-status" class="field-note" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="receipt" class="receipt" aria-labelledby="receipt-heading" tabindex="-1" hidden>
+        <p class="eyebrow">Pickup booked</p>
+        <h2 id="receipt-heading">Your tracking code</h2>
+        <p id="receipt-code" class="receipt-code"></p>
+        <dl id="receipt-details"></dl>
+        <p class="field-note">This booking is simulated and stays in this browser tab. Refresh the page and it is gone.</p>
+      </section>
+
+      <section id="track" class="track" aria-labelledby="track-heading">
+        <h2 id="track-heading">Track a parcel</h2>
+        <p>Enter the tracking code and the last four digits of the phone number on the booking.
+          Try the demo parcels <strong>DX-4821</strong> with <strong>0134</strong>, or
+          <strong>DX-5190</strong> with <strong>7788</strong>.</p>
+        <form id="track-form">
+          <label for="tracking-code">Tracking code</label>
+          <input id="tracking-code" name="code" maxlength="12" placeholder="DX-0000">
+          <label for="phone-last4">Last four digits of the phone</label>
+          <input id="phone-last4" name="phoneLast4" inputmode="numeric" maxlength="4" placeholder="0000">
+          <button id="track-button" type="submit">Look it up</button>
+        </form>
+        <div id="track-result" class="track-result" hidden>
+          <h4 id="track-heading-result"></h4>
+          <p id="track-detail"></p>
+          <p id="track-meta" class="field-note"></p>
+        </div>
+        <p id="track-status" class="field-note" role="status"></p>
+      </section>
+
+      <section id="how" class="how" aria-labelledby="how-heading">
+        <h2 id="how-heading">Prices and rules</h2>
+        <p id="price-note">Every quote is ₩4,000 base, plus ₩1,200 for each step between areas
+          (Central 0, Riverside 1, Hillcrest 2, Airport 3), plus the parcel size and time
+          window. Weight over the size's limit is ₩1,500 per extra kilogram, rounded up.</p>
+        <table id="zone-table" class="price-table">
+          <caption>Areas</caption>
+          <thead><tr><th>Area</th><th>Step</th><th>What it covers</th></tr></thead>
+          <tbody id="zone-rows"></tbody>
+        </table>
+        <table id="size-table" class="price-table">
+          <caption>Parcel sizes</caption>
+          <thead><tr><th>Size</th><th>Added</th><th>Up to</th></tr></thead>
+          <tbody id="size-rows"></tbody>
+        </table>
+        <table id="window-table" class="price-table">
+          <caption>Time windows</caption>
+          <thead><tr><th>Window</th><th>Added</th><th>Cut-off</th><th>Left today</th></tr></thead>
+          <tbody id="window-rows"></tbody>
+        </table>
+        <h3>What we do not carry</h3>
+        <p id="policy-note">Cash, jewellery and documents of value, live animals, human remains,
+          hazardous or flammable goods, lithium batteries shipped loose, alcohol, tobacco,
+          medicines, and anything illegal. Food must be sealed and chilled if it needs it.
+          Glass and liquids must be double-boxed. Ask the assistant about a specific item
+          before you book.</p>
+        <h3>Hours and contact</h3>
+        <p id="hours-note">Collections Monday to Saturday, 08:00 to 20:00. The ASAP window
+          closes at 19:00 so a courier can still reach the door.</p>
+        <p id="phone-note">Depot: 41 Dalbit-ro, Hanbit City. Phone 02-555-0142.</p>
+        <p id="partner-note">Sending something you bought from a shop? Our pickup partner
+          <a href="https://piaryyoon-ux.github.io/bandal-market/">Bandal Market</a> tells its
+          own agent when an order is packed and ready, so a courier can collect it without a
+          phone call.</p>
+      </section>
+
+      <section id="agents" class="agents" aria-labelledby="agents-heading">
+        <h2 id="agents-heading">For agent sites</h2>
+        <p>Dalbit Express is an open agentic website. Another agentic website can ask this
+          network for a delivery price, with its visitor's consent and on its visitor's own
+          model key, then point the visitor here to book.</p>
+        <dl class="facts">
+          <dt>Network</dt>
+          <dd><code id="network-url">dalbit_dispatch</code></dd>
+          <dt>Manifest</dt>
+          <dd><a href="agent-manifest.json"><code>agent-manifest.json</code></a></dd>
+          <dt>Network definition</dt>
+          <dd><a href="dalbit_dispatch.network.json"><code>dalbit_dispatch.network.json</code></a></dd>
+          <dt>Shared with callers</dt>
+          <dd>Price quotes by area, parcel size, weight and time window. No addresses, names or bookings leave this page.</dd>
+        </dl>
+        <p id="agents-note" class="field-note">The public files carry CORS headers. Prices are
+          computed by this page's code, never by the model.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Dalbit Express</h2>
+        <p>Ask for a price, book a pickup, track a demo parcel, or check whether an item can
+          be sent. The assistant reads this page's prices and rules with its own tools, and
+          can ask Bandal Market whether a shop order is ready for collection.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Dalbit Express · 41 Dalbit-ro, Hanbit City · 02-555-0142 · A fictional courier for the Open Agentic Web Challenge</footer>
+  </body>
+</html>

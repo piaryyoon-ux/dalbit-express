@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "dalbit_dispatch",
+      "front_man": "dalbit_dispatcher",
+      "aliases": [
+        "dalbit_dispatch",
+        "dalbit_dispatcher"
+      ],
+      "url": "dalbit_dispatch"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
