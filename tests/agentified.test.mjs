@@ -935,6 +935,23 @@ class AgentifiedSiteTest {
   }
 
   /**
+   * The page's own tracking form shows a demo parcel and its own refusal.
+   */
+  static async testPageTracking() {
+    document.getElementById("tracking-code").value = "DX-4821";
+    document.getElementById("phone-last4").value = "0134";
+    document.getElementById("track-form").dispatch("submit");
+    assert.equal(document.getElementById("track-result").hidden, false, document.getElementById("track-status").textContent);
+    assert.match(document.getElementById("track-heading-result").textContent, /DX-4821 · Delivered/);
+    assert.match(document.getElementById("track-detail").textContent, /Delivered to the recipient at the door/);
+    document.getElementById("tracking-code").value = "DX-4821";
+    document.getElementById("phone-last4").value = "9999";
+    document.getElementById("track-form").dispatch("submit");
+    assert.equal(document.getElementById("track-result").hidden, true);
+    assert.match(document.getElementById("track-status").textContent, /No parcel matches/);
+  }
+
+  /**
    * The chat asks for a key only when the site uses a real model, does not pay for it,
    * and has no key.
    */
@@ -983,4 +1000,5 @@ test("a visitor typing in the page's form keeps focus when a consent card appear
 // These change the page for good, so they run last.
 test("an approved irreversible call stores the record", AgentifiedSiteTest.testApprovedIrreversibleCall);
 test("the page's own form stores the same record as the tool", AgentifiedSiteTest.testPageFormBooksTheSameRecord);
+test("the page's own tracking form shows a demo parcel and its refusal", AgentifiedSiteTest.testPageTracking);
 test("the chat asks for a key only when the site needs one from the visitor", AgentifiedSiteTest.testNeedsKey);

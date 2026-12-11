@@ -160,9 +160,11 @@ export class App {
   renderWindowNote() {
     const entry = windowEntry(document.getElementById("time-window").value) || WINDOWS[0];
     const left = this.remainingSlots(entry.id);
-    const closes = entry.cutOffHour >= 24 ? "always open" : `closes at ${String(entry.cutOffHour).padStart(2, "0")}:00`;
+    const closes = entry.cutOffHour >= 24
+      ? "This window is always open."
+      : `This window closes at ${String(entry.cutOffHour).padStart(2, "0")}:00.`;
     document.getElementById("window-note").textContent =
-      `${left} of ${entry.capacity} collections left. This window ${closes}.`;
+      `${left} of ${entry.capacity} collections left. ${closes}`;
   }
 
   /**
@@ -277,7 +279,13 @@ export class App {
       code: document.getElementById("tracking-code").value,
       phoneLast4: document.getElementById("phone-last4").value,
     });
-    document.getElementById("track-status").textContent = result.ok ? "" : result.reason;
+    if (!result.ok) {
+      document.getElementById("track-result").hidden = true;
+      document.getElementById("track-status").textContent = result.reason;
+      return;
+    }
+    document.getElementById("track-status").textContent = "";
+    this.renderTrackResult(result.parcel);
   }
 
   /**
@@ -400,6 +408,10 @@ export class App {
     this.bookings.push(booking);
     this.renderWindowNote();
     this.renderTables();
+    if (this.latestQuote) {
+      // The price stands, but fewer collections are left than when the quote was shown.
+      this.renderQuote({...this.latestQuote, leftInWindow: this.remainingSlots(booking.window)});
+    }
     this.renderReceipt(booking);
     return {ok: true, booking: booking};
   }
